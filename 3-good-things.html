@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Good Things - 今日の良かったことを記録</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .good-things-container {
+      background: linear-gradient(135deg, rgba(74, 158, 255, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .good-things-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .good-things-title {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #378ADD 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .good-things-subtitle {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .date-badge {
+      background: linear-gradient(135deg, #378ADD 0%, #8B5CF6 100%);
+      color: white;
+      padding: 14px 24px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(55, 138, 221, 0.3);
+    }
+
+    .input-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .number-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 8px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .number-circle-1 {
+      background: linear-gradient(135deg, #4A9EFF 0%, #378ADD 100%);
+    }
+
+    .number-circle-2 {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    }
+
+    .number-circle-3 {
+      background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+    }
+
+    .input-textarea {
+      flex: 1;
+      padding: 16px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 14px;
+      background: white;
+      color: #1f2937;
+      resize: vertical;
+      min-height: 80px;
+      transition: all 0.3s ease;
+    }
+
+    .input-textarea:focus {
+      outline: none;
+      border-color: #378ADD;
+      box-shadow: 0 0 0 4px rgba(55, 138, 221, 0.1);
+      background: linear-gradient(135deg, rgba(55, 138, 221, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
+    }
+
+    .input-textarea::placeholder {
+      color: #9CA3AF;
+    }
+
+    .preview-section {
+      background: linear-gradient(135deg, rgba(55, 138, 221, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border: 1.5px solid #DDD6FE;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 1.5rem;
+      font-size: 14px;
+      color: #1f2937;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      font-family: 'Monaco', 'Courier New', monospace;
+      word-break: break-word;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #E5E7EB;
+    }
+
+    .btn-reset:hover:not(:disabled) {
+      background: #e5e7eb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-reset:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, #378ADD 0%, #8B5CF6 100%);
+      color: white;
+      border: none;
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(55, 138, 221, 0.4);
+    }
+
+    .btn-copy:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-copy.copied {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: #6B7280;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .footer-link {
+      color: #378ADD;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="good-things-container">
+      <div class="good-things-header">
+        <h1 class="good-things-title">✨ 3 Good Things</h1>
+        <p class="good-things-subtitle">今日の良かったことを3つ記録して、心を豊かに</p>
+      </div>
+
+      <div class="date-badge" id="dateDisplay"></div>
+
+      <div>
+        <div class="input-group">
+          <div class="number-circle number-circle-1">1</div>
+          <textarea id="thing1" class="input-textarea" placeholder="今日あった良かったこと、嬉しかったことを書いてみましょう..."></textarea>
+        </div>
+        <div class="input-group">
+          <div class="number-circle number-circle-2">2</div>
+          <textarea id="thing2" class="input-textarea" placeholder="小さなことでも大丈夫。笑顔になったことなど..."></textarea>
+        </div>
+        <div class="input-group">
+          <div class="number-circle number-circle-3">3</div>
+          <textarea id="thing3" class="input-textarea" placeholder="誰かの優しさ、自分の頑張りなど..."></textarea>
+        </div>
+      </div>
+
+      <div id="previewContainer" style="display: none;">
+        <div class="preview-section" id="preview"></div>
+      </div>
+
+      <div class="button-group">
+        <button id="copyBtn" class="btn btn-copy" disabled>
+          コピーして保存
+        </button>
+        <button id="resetBtn" class="btn btn-reset" disabled>
+          リセット
+        </button>
+      </div>
+
+      <p class="footer-text">
+        💡 Google Keepやメモアプリに貼り付けて、毎日の良かったことを記録しましょう
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const thing1 = document.getElementById('thing1');
+    const thing2 = document.getElementById('thing2');
+    const thing3 = document.getElementById('thing3');
+    const copyBtn = document.getElementById('copyBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const preview = document.getElementById('preview');
+    const previewContainer = document.getElementById('previewContainer');
+    const dateDisplay = document.getElementById('dateDisplay');
+
+    const today = new Date();
+    const dateStr = today.toLocaleDateString('ja-JP', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      weekday: 'short'
+    });
+    dateDisplay.textContent = dateStr;
+
+    function updatePreview() {
+      const things = [thing1.value, thing2.value, thing3.value];
+      const hasContent = things.some(t => t.trim());
+
+      if (hasContent) {
+        const filteredThings = things.filter(t => t.trim());
+        const previewText = dateStr + '\n\n✨ 今日の良かったこと:\n' + 
+          filteredThings.map((t, i) => (i + 1) + '. ' + t).join('\n');
+        preview.textContent = previewText;
+        previewContainer.style.display = 'block';
+      } else {
+        previewContainer.style.display = 'none';
+      }
+
+      copyBtn.disabled = !hasContent;
+      resetBtn.disabled = !hasContent;
+    }
+
+    thing1.addEventListener('input', updatePreview);
+    thing2.addEventListener('input', updatePreview);
+    thing3.addEventListener('input', updatePreview);
+
+    copyBtn.addEventListener('click', function() {
+      const things = [thing1.value, thing2.value, thing3.value];
+      const filteredThings = things.filter(t => t.trim());
+      const textToCopy = dateStr + '\n\n✨ 今日の良かったこと:\n' + 
+        filteredThings.map((t, i) => (i + 1) + '. ' + t).join('\n');
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = '✓ コピーしました！';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+
+    resetBtn.addEventListener('click', function() {
+      thing1.value = '';
+      thing2.value = '';
+      thing3.value = '';
+      updatePreview();
+      thing1.focus();
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>
